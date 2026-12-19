@@ -1,0 +1,18 @@
+:root {
+	--primary: #231042;
+	--accent: #a3ff3b;
+	--background: #f1f0f5;
+	--secondary-1: #6a00ff;
+	--secondary-2: #8b00ff;
+	--primary-2: #332d3d;
+	--primary-3: #aba9b1;
+	--secondary: #6a00ff;
+	--secondary---1: #6a00ff;
+	--secondary---2: #8b00ff;
+
+	/* fonts */
+	--font-family: 'Technikum', sans-serif;
+	--second-family: 'Montserrat', sans-serif;
+	--third-family: 'Roboto', sans-serif;
+	--icon-font: 'iconfont';
+}

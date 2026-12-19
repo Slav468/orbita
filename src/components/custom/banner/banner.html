@@ -1,0 +1,46 @@
+<section data-fls-banner class="banner" id='banner' data-hidden>
+	<div class="banner__container">
+		<div class="banner__content">
+
+			<div class="banner-head">
+				<div class="banner-head__title">
+					<h2>Размещения</h2>
+				</div>
+			</div>
+
+			<div class="banner-form">
+
+				<form data-fls-form='dev' method="POST" action="#"
+					method="POST" class="form" id="banner-form">
+
+					<select data-fls-select name="form[banner-form-plan]"
+						data-fls-select-modif="form" id='banner-select'>
+						<option value="default" selected>Выбрать модуль</option>
+						<option value="base">Базовый</option>
+						<option value="extended">Расширенный</option>
+						<option value="max">Максимальный</option>
+					</select>
+
+					<input data-fls-input required autocomplete="off"
+						type="text" name="form[banner-input-count]"
+						placeholder="Ведите количество (число)" class="input"
+						value="" id='banner-input'>
+
+					<fieldset class='banner-form__value'>
+						<label for="banner-value">К оплате</label>
+						<input type="text" id='banner-value'
+							name="form[banner-value]" readonly value="0 ₽">
+					</fieldset>
+					<button type="submit" data-fls-popup-link='popup-form'
+						class="button button_green">Попробовать бесплатно</button>
+				</form>
+
+			</div>
+
+			<div class="banner-img">
+				<img src="@img/elements/planet.png" alt="Image">
+			</div>
+
+		</div>
+	</div>
+</section>

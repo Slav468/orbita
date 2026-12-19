@@ -1,0 +1,138 @@
+body::after {
+	content: '';
+	position: fixed;
+	z-index: 149;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(106, 0, 255, 0.6);
+	box-shadow:
+		inset 0 8px 8px 0 rgba(255, 255, 255, 0.16),
+		inset 0 0 64px 0 rgba(255, 255, 255, 0.08);
+	opacity: 0;
+	transition: opacity 0.8s ease 0s;
+	pointer-events: none;
+	backdrop-filter: blur(54px);
+}
+
+[data-fls-popup-open] body::after {
+	opacity: 1;
+}
+
+[data-fls-popup] {
+	position: fixed;
+	inset: 0;
+	padding: 30px 10px;
+	visibility: hidden;
+	transition: visibility 0.8s ease 0s;
+	pointer-events: none;
+
+	&[data-fls-popup-active] {
+		z-index: 150;
+		overflow: auto;
+		display: flex;
+		visibility: visible;
+		pointer-events: auto;
+	}
+}
+
+[data-fls-popup-active] [data-fls-popup-body] {
+	visibility: visible;
+	transform: scale(1);
+}
+
+[data-fls-popup-wrapper] {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+	min-height: 100%;
+}
+
+[data-fls-popup-body] {
+	width: 100%;
+	max-width: 900px;
+	padding: 20px;
+	background: rgba(255, 255, 255, 0.08);
+	border-radius: 20px;
+	box-shadow:
+		inset 0 8px 8px 0 rgba(255, 255, 255, 0.16),
+		inset 0 0 64px 0 rgba(255, 255, 255, 0.08);
+	visibility: hidden;
+	transition:
+		transform 0.3s ease 0s,
+		visibility 0.3s ease 0s;
+	transform: scale(0);
+	backdrop-filter: blur(54px);
+}
+
+[data-fls-popup-close] {
+}
+
+[data-fls-popup-youtube-place] iframe {
+	aspect-ratio: 16 / 9;
+	width: 100%;
+}
+
+.popup {
+	&__close {
+		align-self: flex-end;
+		width: 30px;
+		height: 30px;
+
+		& svg {
+			width: 100%;
+			height: 100%;
+			color: var(--background, #f1f0f5);
+		}
+	}
+
+	&__body {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	& .form {
+		padding: 0;
+		background: transparent;
+		box-shadow: none;
+		backdrop-filter: none;
+	}
+
+	&-start {
+		& .popup {
+			&__body {
+				max-width: 395px;
+
+				@include adaptiveValue('padding', 35, 25);
+			}
+
+			&__content {
+				display: flex;
+				flex-direction: column;
+				gap: 24px;
+			}
+
+			&__title {
+				@include adaptiveValue('font-size', 28, 16);
+
+				font-weight: 600;
+				line-height: 1.2857;
+				color: var(--background, #f1f0f5);
+				cursor: default;
+			}
+
+			&__text {
+				font-size: 16px;
+				font-weight: 400;
+				line-height: 1.5;
+				color: var(--background, #f1f0f5);
+				cursor: default;
+			}
+		}
+	}
+}

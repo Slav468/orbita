@@ -1,0 +1,41 @@
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+
+	@include adaptiveValue('padding', 30, 15);
+
+	background: rgba(106, 0, 255, 0.2);
+	border-radius: 30px;
+	box-shadow: 6px 6px 4px 0 rgba(0, 0, 0, 0.06);
+	backdrop-filter: blur(30px);
+
+	&-fieldset {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+
+		&__legend {
+			margin-bottom: 30px;
+			font-size: 34px;
+			font-weight: 600;
+			line-height: 1.2353;
+			text-align: center;
+			color: var(--background, #f1f0f5);
+			cursor: default;
+		}
+	}
+
+	&-input {
+		&__wrapper {
+			position: relative;
+		}
+	}
+
+	&__label {
+		font-size: 14px;
+		font-weight: 400;
+		line-height: 1.5714;
+		color: var(--background, #f1f0f5);
+	}
+}

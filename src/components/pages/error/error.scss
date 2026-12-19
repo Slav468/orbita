@@ -1,0 +1,28 @@
+.error {
+	align-self: center;
+	display: inline-flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	max-width: 804px;
+	cursor: default;
+	user-select: none;
+
+	&__title {
+		@include adaptiveValue('font-size', 220, 110);
+
+		font-weight: 700;
+		line-height: 1.5;
+		text-align: center;
+		color: #f1f0f5;
+	}
+
+	&__text {
+		@include adaptiveValue('font-size', 20, 16);
+
+		font-weight: 500;
+		line-height: 1.5;
+		text-align: center;
+		color: #f1f0f5;
+	}
+}

@@ -1,0 +1,58 @@
+.section {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+
+	@include adaptiveValue('gap', 65, 32);
+
+	&__content {
+		display: grid;
+		grid-template-columns: repeat(12, 1fr);
+		row-gap: 70px;
+		width: 100%;
+	}
+
+	&-head {
+		grid-column: 1 / 8;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		pointer-events: none;
+
+		// .section-head__title
+		&__title {
+			display: inline-flex;
+			align-items: center;
+			gap: 16px;
+
+			@include adaptiveValue('font-size', 40, 22);
+
+			font-weight: 700;
+			line-height: 1.3636;
+
+			& span {
+				color: var(--secondary, #6a00ff);
+			}
+		}
+
+		// .section-head__subtitle
+		&__subtitle {
+			@include adaptiveValue('font-size', 22, 14);
+
+			font-weight: 500;
+			line-height: 1.364;
+		}
+
+		&__decor {
+			display: flex;
+			align-items: center;
+			width: 100%;
+		}
+	}
+
+	&-body {
+		grid-column: 1 / -1;
+		grid-row: 2;
+	}
+}

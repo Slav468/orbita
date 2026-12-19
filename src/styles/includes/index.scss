@@ -1,0 +1,8 @@
+// -------------------------------
+// (i) Підключення налаштувань
+// -------------------------------
+@forward '@styles/settings.scss';
+@forward 'spritemap.scss';
+@forward 'mixins';
+@forward 'extends';
+@forward 'keyframes.scss';

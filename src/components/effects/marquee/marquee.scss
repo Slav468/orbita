@@ -1,0 +1,29 @@
+[data-fls-marquee] {
+}
+
+[data-fls-marquee-inner] {
+	gap: 30px;
+}
+
+[data-fls-marquee-item] {
+}
+
+.marquee {
+	display: flex;
+	align-items: center;
+	gap: 30px;
+
+	@include adaptiveValue('margin-block-end', 60, 0);
+
+	&__item {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		height: 70px;
+		padding-inline: 16px;
+		background-color: var(--background, #f1f0f5);
+		border-radius: 80px;
+		pointer-events: none;
+		user-select: none;
+	}
+}

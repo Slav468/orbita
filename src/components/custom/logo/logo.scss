@@ -1,0 +1,12 @@
+.logo {
+	display: inline-flex;
+
+	@include adaptiveValue('max-width', 210, 110);
+
+	max-height: toRem(50);
+	color: var(--background, #f1f0f5);
+
+	& svg {
+		display: inline-flex;
+	}
+}

@@ -1,0 +1,57 @@
+.button {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	padding: 0;
+	padding-block: 20px;
+	padding-inline: 32px;
+	font-weight: 600;
+	line-height: 1.4444;
+	border-radius: 30px;
+	transition:
+		background 0.3s ease 0s,
+		color 0.3s ease 0s;
+
+	@include adaptiveValue('font-size', 18, 16);
+
+	&_green {
+		color: var(--primary);
+		background: linear-gradient(90deg, #46ff69 0%, #6eff55 50%, #9bff3c 100%);
+
+		@media (any-hover: hover) {
+			&:hover {
+				color: var(--background, #f1f0f5);
+				background: var(--primary, #231042);
+			}
+		}
+	}
+
+	&_primary {
+		color: var(--background, #f1f0f5);
+		background: var(--primary, #231042);
+
+		@media (any-hover: hover) {
+			&:hover {
+				color: var(--primary);
+				background: linear-gradient(
+					90deg,
+					#46ff69 0%,
+					#6eff55 50%,
+					#9bff3c 100%
+				);
+			}
+		}
+	}
+
+	&_grey {
+		color: var(--secondary, #6a00ff);
+		background: var(--background, #f1f0f5);
+
+		@media (any-hover: hover) {
+			&:hover {
+				color: var(--background, #f1f0f5);
+				background: var(--primary, #231042);
+			}
+		}
+	}
+}

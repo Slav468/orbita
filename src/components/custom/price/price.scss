@@ -1,0 +1,265 @@
+.price {
+	display: flex;
+	width: 100%;
+
+	&-slider {
+		overflow: visible;
+		display: flex;
+		flex-direction: column;
+		gap: 22px;
+		width: 100%;
+
+		// .price-slider__wrapper
+		&__wrapper {
+			gap: 16px;
+
+			@media (max-width: toEm($tablet)) {
+				gap: 0;
+			}
+		}
+
+		& .swiper-pagination {
+			align-self: center;
+			display: none;
+			gap: 8px;
+
+			@media (width <= toEm($tablet)) {
+				display: flex;
+			}
+
+			& .swiper-pagination-bullet {
+				width: 10px;
+				height: 10px;
+				background: #d9d9d9;
+				border-radius: 50%;
+				opacity: 1;
+
+				&-active {
+					background: var(--primary, #231042);
+				}
+			}
+		}
+	}
+
+	&-item {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		width: 100%;
+		background: #f1f0f5;
+		border: 2px solid #f1f0f5;
+		border-radius: 20px;
+
+		@include adaptiveValue('padding', 30, 16);
+
+		&:has(.price-item__label) {
+			& .price-item__label {
+				position: absolute;
+
+				@include adaptiveValue('top', -33, -25);
+
+				left: 50%;
+
+				@include adaptiveValue('padding-block', 20, 10);
+				@include adaptiveValue('padding-inline', 16, 10);
+
+				font-weight: 600;
+				line-height: 1.4444;
+				text-transform: uppercase;
+				color: #f1f0f5;
+				background: linear-gradient(
+					151deg,
+					#8a00ff 20.67%,
+					#7254e4 41.95%,
+					#6900ff 72.26%,
+					#361f97 86.12%
+				);
+				border-radius: 30px;
+				cursor: default;
+				translate: -50% 0;
+			}
+		}
+
+		// .price-item__title
+		&__title {
+			@include adaptiveValue('font-size', 34, 28);
+
+			font-weight: 600;
+			line-height: 1.2353;
+			background: linear-gradient(
+				151deg,
+				#8a00ff 20.67%,
+				#7254e4 41.95%,
+				#6900ff 72.26%,
+				#361f97 86.12%
+			);
+			background-clip: text;
+			-webkit-text-fill-color: transparent;
+			cursor: default;
+		}
+
+		// .price-item__price
+		&__price {
+			@include adaptiveValue('font-size', 28, 16);
+
+			font-weight: 600;
+			line-height: 1.2857;
+		}
+
+		// .price-item__subtitle
+		&__subtitle {
+			@include adaptiveValue('font-size', 18, 16);
+
+			font-weight: 500;
+			line-height: 1.4444;
+		}
+
+		// .price-item__list
+		&__list {
+			flex-grow: 1;
+			display: flex;
+			flex-direction: column;
+
+			@include adaptiveValue('font-size', 22, 14);
+
+			font-weight: 400;
+			line-height: 1.3636;
+
+			& li {
+				display: flex;
+				align-items: center;
+
+				& span {
+					flex-shrink: 0;
+					display: inline-flex;
+
+					@include adaptiveValue('width', 50, 34);
+					@include adaptiveValue('height', 50, 34);
+
+					color: var(--accent, #a3ff3b);
+
+					& svg {
+						width: 100%;
+						height: 100%;
+					}
+				}
+			}
+		}
+
+		// .price-item__value
+		&__value {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+		}
+
+		// .price-item__cost
+		&__cost {
+			@include adaptiveValue('font-size', 34, 18);
+
+			font-weight: 600;
+			line-height: 1.2353;
+		}
+
+		// .price-item__circ
+		&__circ {
+			@include adaptiveValue('font-size', 18, 16);
+
+			font-weight: 500;
+			line-height: 1.4444;
+		}
+
+		// .price-item__button
+		&__button {
+			& .button {
+				width: 100%;
+				padding-block: 20px;
+				padding-inline: 32px;
+				font-size: 18px;
+				font-weight: 600;
+				line-height: 1.4444;
+				color: #6a00ff;
+				background: #f1f0f5;
+				border: 1px solid #6a00ff;
+				border-radius: 30px;
+				transition: all 0.3s ease 0s;
+
+				html:not([data-fls-touch]) & {
+					@media (any-hover: hover), (pointer: fine) {
+						&:hover {
+							color: #f1f0f5;
+							background: linear-gradient(
+								151deg,
+								#8a00ff 20.67%,
+								#7254e4 41.95%,
+								#6900ff 72.26%,
+								#361f97 86.12%
+							);
+						}
+					}
+				}
+			}
+		}
+
+		&_popular {
+			background-color: #ffffff;
+			border-color: var(--secondary, #6a00ff);
+
+			& .price {
+				&-item {
+					&__price {
+						font-size: 40px;
+
+						@include adaptiveValue('font-size', 40, 24);
+
+						font-weight: 700;
+					}
+
+					&__list {
+						& li {
+							& span {
+								color: var(--secondary, #6a00ff);
+							}
+						}
+					}
+				}
+			}
+
+			& .button {
+				color: #ffffff;
+				background: linear-gradient(
+					151deg,
+					#8a00ff 20.67%,
+					#7254e4 41.95%,
+					#6900ff 72.26%,
+					#361f97 86.12%
+				);
+				transition: all 0.3s ease 0s;
+
+				html:not([data-fls-touch]) & {
+					@media (any-hover: hover), (pointer: fine) {
+						&:hover {
+							color: #6a00ff;
+							background: #f1f0f5;
+						}
+					}
+				}
+			}
+		}
+
+		&_max {
+			& .price {
+				&-item {
+					&__price {
+						font-size: 40px;
+
+						@include adaptiveValue('font-size', 40, 24);
+
+						font-weight: 700;
+					}
+				}
+			}
+		}
+	}
+}

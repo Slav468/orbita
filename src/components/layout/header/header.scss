@@ -1,0 +1,32 @@
+.header {
+	display: flex;
+	width: 100%;
+
+	// .header__container
+	&__content {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 20px;
+		width: 100%;
+
+		@include adaptiveValue('padding-block', 16, 10);
+
+		@media (max-width: toEm(1200)) {
+			& .button {
+				order: 1;
+			}
+
+			& .menu {
+				order: 2;
+			}
+		}
+
+		@media (max-width: toEm($mobileSmall)) {
+			& .button {
+				padding-block: 10px;
+				padding-inline: 16px;
+			}
+		}
+	}
+}
