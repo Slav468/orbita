@@ -1,0 +1,68 @@
+@font-face {
+	font-family: "iconfont";
+	font-display: swap;
+	src: url("E://Programming/WORK/orbita/src/assets/svgicons/preview/iconfont.woff2?02fc55aa39626f408fe024b4a6ee5104") format("woff2");
+}
+[class*="--icon-"]::before{
+	font-family: iconfont;
+}
+	[class*="--icon-stroller"]::before {
+		content: "\f101";
+	}
+	[class*="--icon-star"]::before {
+		content: "\f102";
+	}
+	[class*="--icon-shoes"]::before {
+		content: "\f103";
+	}
+	[class*="--icon-shirtFull"]::before {
+		content: "\f104";
+	}
+	[class*="--icon-shirt"]::before {
+		content: "\f105";
+	}
+	[class*="--icon-plus"]::before {
+		content: "\f106";
+	}
+	[class*="--icon-perfume"]::before {
+		content: "\f107";
+	}
+	[class*="--icon-paw"]::before {
+		content: "\f108";
+	}
+	[class*="--icon-oil"]::before {
+		content: "\f109";
+	}
+	[class*="--icon-logo"]::before {
+		content: "\f10a";
+	}
+	[class*="--icon-horse"]::before {
+		content: "\f10b";
+	}
+	[class*="--icon-fish"]::before {
+		content: "\f10c";
+	}
+	[class*="--icon-droplet"]::before {
+		content: "\f10d";
+	}
+	[class*="--icon-drink"]::before {
+		content: "\f10e";
+	}
+	[class*="--icon-close"]::before {
+		content: "\f10f";
+	}
+	[class*="--icon-check"]::before {
+		content: "\f110";
+	}
+	[class*="--icon-candy"]::before {
+		content: "\f111";
+	}
+	[class*="--icon-camera"]::before {
+		content: "\f112";
+	}
+	[class*="--icon-brick"]::before {
+		content: "\f113";
+	}
+	[class*="--icon-arrow"]::before {
+		content: "\f114";
+	}

@@ -1,0 +1,88 @@
+.offer {
+	// .offer__content
+	&__content {
+		display: grid;
+		grid-template-columns: repeat(12, 1fr);
+		row-gap: 16px;
+
+		@include adaptiveValue('row-gap', 16, 36);
+	}
+
+	&-form {
+		grid-column: 2 / span 4;
+
+		@media (max-width: toEm($tablet)) {
+			grid-column: 1 / -1;
+		}
+
+		& .form {
+			display: flex;
+			flex-direction: column;
+			background: #e3dcfb;
+			border-radius: 10px;
+
+			& .input {
+				font-size: 16px;
+				font-weight: 400;
+				line-height: 1.5;
+				color: var(--primary, #231042);
+				background: var(--background, #f1f0f5);
+
+				&::placeholder {
+					color: var(--primary, #231042);
+				}
+			}
+		}
+	}
+
+	&-demo {
+		grid-column: 7 / span 5;
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+
+		@include adaptiveValue('gap', 40, 16);
+
+		@media (max-width: toEm($tablet)) {
+			grid-column: 1 / -1;
+		}
+
+		// .offer-demo__title
+		&__title {
+			display: flex;
+			gap: 16px;
+			font-size: 50px;
+
+			@include adaptiveValue('font-size', 50, 22);
+
+			font-weight: 500;
+			cursor: default;
+
+			& span {
+				display: inline-flex;
+
+				@include adaptiveValue('width', 60, 30);
+				@include adaptiveValue('height', 60, 30);
+			}
+
+			@media (max-width: toEm($tablet)) {
+				font-weight: 700;
+				line-height: 1.3636;
+			}
+		}
+
+		&__text {
+			@include adaptiveValue('font-size', 24, 14);
+
+			font-weight: 500;
+			line-height: 1.3636;
+			cursor: default;
+		}
+
+		&__button {
+			& .button {
+				width: 100%;
+			}
+		}
+	}
+}

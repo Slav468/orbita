@@ -1,0 +1,31 @@
+<div class="header__menu menu">
+	<button type="button" data-fls-menu
+		class="menu__icon icon-menu"><span></span></button>
+	<nav class="menu__body">
+		<ul class="menu__list">
+			<each loop='item in [
+					{"href": "#","anchor": "Инструменты", "scroll":"#tools"},
+					{"href": "#","anchor": "Тарифы", "scroll":"#price"},
+					{"href": "#","anchor": "Как работает", "scroll":"#data"},
+					{"href": "reviews.html","anchor": "Отзывы", "scroll":""},
+					{"href": "about.html","anchor": "О компании", "scroll":""},
+					{"href": "#","anchor": "Смотреть демо", "scroll":""}
+				]'>
+				<if condition="'[[active]]' === '[[item.anchor]]'">
+					<li class="menu__item">
+						<a href="[[item.href]]"
+							data-fls-scrollto='[[item.scroll]]'
+							class="menu__link menu__link_active">[[item.anchor]]</a>
+					</li>
+				</if>
+				<else>
+					<li class="menu__item">
+						<a href="[[item.href]]"
+							data-fls-scrollto='[[item.scroll]]'
+							class="menu__link">[[item.anchor]]</a>
+					</li>
+				</else>
+			</each>
+		</ul>
+	</nav>
+</div>

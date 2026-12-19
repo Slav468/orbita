@@ -1,0 +1,41 @@
+<template src="@components/templates/about/about.html" locals='{
+		"title":"О компании",
+		"lang":"ru",
+		"preloader": {
+			"enable":"false",
+			"once":"false"
+		},
+		"keywords":"",
+		"description":""
+	}'>
+
+	<block name="header-decor">
+		<div class="decor-header">
+		</div>
+	</block>
+
+	<block name="header">
+		<include src="@components/layout/header/headerInner.html"
+			locals='{"active":"О компании"}'></include>
+	</block>
+
+	<block name="main">
+		<include src="@components/pages/about/about.html" locals='{}'>
+		</include>
+	</block>
+
+	<block name="footer">
+		<include src="@components/layout/footer/footer.html" locals='{}'>
+		</include>
+	</block>
+
+	<block name="footer-decor">
+		<div class="decor-footer">
+		</div>
+	</block>
+	<block name="popup">
+
+		<include src="@components/layout/popup/popup.html"></include>
+
+	</block>
+</template>

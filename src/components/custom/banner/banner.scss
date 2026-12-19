@@ -1,0 +1,139 @@
+.banner {
+	@media (max-width: toEm($mobile)) {
+		margin-block: 30px;
+	}
+
+	&__content {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(12, 1fr);
+		row-gap: 60px;
+		padding: 30px;
+		background-image: url('@img/bg/bannerBg.png');
+		background-position: center;
+		background-size: cover;
+		background-repeat: no-repeat;
+		border-radius: 40px;
+		box-shadow: 0 0 50px 35px var(--accent, #46ff69);
+
+		@media (max-width: toEm($mobile)) {
+			row-gap: 40px;
+			padding: 32px 16px;
+		}
+	}
+
+	&-head {
+		grid-column: 1 / span 6;
+		display: flex;
+		flex-direction: column;
+		gap: 25px;
+		cursor: default;
+
+		@media (max-width: toEm($mobile)) {
+			grid-column: 1 / -1;
+			grid-row: 1;
+		}
+
+		&__title {
+			font-size: 50px;
+
+			@include adaptiveValue('font-size', 50, 22);
+
+			font-weight: 500;
+			color: var(--background, #f1f0f5);
+
+			@media (max-width: toEm($mobileSmall)) {
+				font-weight: 700;
+				margin-inline-start: 16px;
+			}
+		}
+	}
+
+	&-form {
+		grid-column: 1 / span 6;
+		grid-row: 2;
+
+		@media (max-width: toEm($mobile)) {
+			grid-column: 1 / -1;
+		}
+
+		& .form {
+			gap: 30px;
+
+			@include adaptiveValue('gap', 30, 16);
+
+			padding: 0;
+			background: none;
+			box-shadow: none;
+			backdrop-filter: none;
+
+			& .select {
+				margin-block-start: 30px;
+
+				@media (max-width: toEm($mobile)) {
+					margin-block-start: 0;
+				}
+			}
+
+			& #banner-input {
+				width: 100%;
+				height: auto;
+				font-weight: 600;
+				line-height: 1.2353;
+				text-align: left;
+				color: var(--primary, #231042);
+				background-color: #ffffff;
+				border: 1px solid #d9d9d9;
+
+				@include adaptiveValue('padding', 30, 12);
+				@include adaptiveValue('font-size', 34, 18);
+
+				&::placeholder {
+					font-weight: 600;
+					line-height: 1.2353;
+					color: var(--primary, #231042);
+
+					@include adaptiveValue('font-size', 34, 18);
+				}
+			}
+
+			& .banner-form__value {
+				display: flex;
+				justify-content: space-between;
+
+				@include adaptiveValue('font-size', 34, 18);
+
+				font-weight: 600;
+				line-height: 1.2353;
+				color: var(--background, #f1f0f5);
+
+				& label {
+					text-wrap: nowrap;
+				}
+
+				& input {
+					width: fit-content;
+					text-align: end;
+					outline: none;
+					cursor: default;
+				}
+			}
+		}
+	}
+
+	&-img {
+		grid-column: 8 / -1;
+		grid-row: 1 / span 2;
+		pointer-events: none;
+		user-select: none;
+
+		@media (max-width: toEm($mobile)) {
+			grid-column: 7 / -1;
+			position: absolute;
+		}
+
+		& img {
+			@include adaptiveValue('margin-inline-start', 120, 32);
+		}
+	}
+}

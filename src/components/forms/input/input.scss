@@ -1,0 +1,105 @@
+// <INPUT>
+// Сніппет (HTML): inp
+input[type='text'],
+input[type='email'],
+input[type='tel'],
+input[type='number'],
+textarea {
+	appearance: none;
+}
+
+.input {
+	width: 100%;
+	height: 64px;
+	padding-block: 20px;
+	padding-inline: 32px;
+	font-family: var(--third-family);
+	color: var(--background, #f1f0f5);
+	background: rgba(241, 240, 245, 0.2);
+	border-radius: 30px;
+	outline: 1px solid transparent;
+	backdrop-filter: blur(30px);
+
+	&.--form-focus {
+		outline-color: green;
+	}
+
+	&.--form-error {
+		outline-color: red;
+	}
+
+	&::placeholder {
+		font-size: 16px;
+		font-weight: 400;
+		line-height: 1.5;
+		letter-spacing: 0.01em;
+		color: var(--background, #f1f0f5);
+	}
+}
+
+.input[placeholder]:not([data-fls-placeholder-nohiden]) {
+	&::placeholder {
+		transition: opacity 0.3s;
+	}
+
+	&:focus::placeholder {
+		opacity: 0;
+	}
+}
+
+textarea.input {
+	padding: 0;
+	resize: vertical;
+}
+
+.form {
+	&-fieldset {
+		&__password {
+			position: relative;
+
+			& button {
+				position: absolute;
+				z-index: 1;
+				top: 50%;
+				right: 32px;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				transform: translateY(-50%);
+
+				& .eye {
+					width: 20px;
+					height: 20px;
+					color: var(--background, #f1f0f5);
+
+					&-open {
+						display: flex;
+					}
+
+					&-close {
+						display: none;
+					}
+				}
+			}
+
+			& .input {
+				z-index: 0;
+				padding-right: 70px;
+			}
+
+			&.--viewpass-active {
+				& button {
+					& .eye {
+						&-open {
+							display: none;
+						}
+
+						&-close {
+							display: flex;
+						}
+					}
+				}
+			}
+		}
+	}
+}

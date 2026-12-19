@@ -1,0 +1,70 @@
+.swiper {
+	overflow: hidden;
+}
+
+.swiper-initialized {
+	touch-action: pan-y;
+}
+
+.swiper-wrapper {
+	position: relative;
+	display: flex;
+	box-sizing: content-box;
+	width: 100%;
+	height: 100%;
+}
+
+.swiper-vertical {
+	.swiper-wrapper {
+		flex-direction: column;
+	}
+}
+
+.swiper-autoheight {
+	.swiper-wrapper {
+		align-items: flex-start;
+	}
+}
+
+.swiper-initialized {
+	.swiper-slide {
+		flex-shrink: 0;
+
+		// transition-property: transform;
+	}
+}
+
+.swiper-android {
+	.swiper-slide,
+	.swiper-wrapper {
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+.swiper-button-lock {
+	display: none !important;
+}
+
+.swiper-pagination {
+	align-self: center;
+	display: flex;
+	gap: 8px;
+
+	& .swiper-pagination-bullet {
+		width: 10px;
+		height: 10px;
+		background: #d9d9d9;
+		border-radius: 50%;
+		opacity: 1;
+
+		&-active {
+			background: var(--primary, #231042);
+		}
+	}
+
+	&.swiper-pagination-clickable {
+		& .swiper-pagination-bullet:not(.swiper-pagination-bullet-active) {
+			cursor: pointer;
+		}
+	}
+}

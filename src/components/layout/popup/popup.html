@@ -1,0 +1,94 @@
+<link rel="stylesheet" href="@components/layout/popup/popup.scss">
+<div data-fls-popup="popup-form" aria-hidden="true" class="popup">
+	<div data-fls-popup-wrapper class="popup__wrapper">
+		<div data-fls-popup-body class="popup__body">
+			<button data-fls-popup-close type="button" class="popup__close">
+				<svg>
+					<use xlink:href="__spritemap#sprite-close"></use>
+				</svg>
+			</button>
+			<div data-fls-popup-content class="popup__content">
+				<!-- Контент -->
+
+				<form data-fls-form='dev' action="#"
+					data-fls-form-popup="popup-start" method="POST" class='form'
+					id='form-popup'>
+
+					<fieldset class="form-fieldset">
+
+						<legend class='form-fieldset__legend title_h2'>
+							Начните бесплатно
+						</legend>
+
+						<input data-fls-input required autocomplete="off"
+							type="text" name="form[]" placeholder="Имя"
+							class="input">
+
+						<input data-fls-input required autocomplete="off"
+							type="text" name="form[]"
+							data-fls-input-mask="+7 (***) ***-**-**"
+							placeholder="+7 (***) ***-**-**" class="input">
+
+						<input data-fls-input required autocomplete="off"
+							type="email" name="form[]" placeholder="E-mail*"
+							class="input">
+
+					</fieldset>
+
+					<div data-fls-checkbox class="checkbox">
+
+						<div class="checkbox__icon">
+							<label>
+								<input class="checkbox__input" required
+									type="checkbox" value='agree' name="form[]">
+							</label>
+						</div>
+
+						<div class="text-xs_regular checkbox__text">
+							Я согласен с обработкой моих персональных данных,
+							согласно правилам<a href="#">политики
+								конфиденциальности</a>
+							данной платформы. Этот сайт защищен Yandex SmartCaptcha.
+							<a href="#">
+								Уведомление об условиях обработки данных сервисом
+							</a>
+						</div>
+
+					</div>
+
+					<button data-fls-button type="submit"
+						class="button button_green">
+						Попробовать бесплатно
+					</button>
+
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div data-fls-popup="popup-start" aria-hidden="true"
+	class="popup popup-start">
+	<div data-fls-popup-wrapper class="popup__wrapper">
+		<div data-fls-popup-body class="popup__body">
+
+			<div data-fls-popup-content class="popup__content">
+				<!-- Контент -->
+
+				<div class="popup__title">
+					Демо-доступ уже у вас
+				</div>
+
+				<div class="popup__text">
+					Пользуйтесь любыми инструментами. Действует 24 часа
+				</div>
+
+			</div>
+
+			<button data-fls-popup-close type="button"
+				class="button button_green">
+				Здорово. Начнем!
+			</button>
+		</div>
+	</div>
+</div>

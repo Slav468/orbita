@@ -1,0 +1,156 @@
+.menu {
+	// .menu__body
+	&__body {
+		background-color: var(--background, #f1f0f5);
+		border-radius: 30px;
+
+		@media (max-width: toEm(1200)) {
+			position: fixed;
+			top: -150%;
+			left: 0;
+			overflow: auto;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 20px;
+			width: 100%;
+			padding: 16px;
+			transition: top 0.3s;
+			margin-block-start: 70px;
+
+			&::before {
+				content: '';
+				position: fixed;
+				z-index: 2;
+				top: -150%;
+				left: 0;
+				width: 100%;
+				height: 70px;
+				transition: top 0.3s;
+			}
+
+			[data-fls-menu-open] & {
+				top: 0;
+
+				&::before {
+					top: 0;
+				}
+			}
+		}
+	}
+
+	// .menu__list
+	&__list {
+		display: flex;
+
+		@media (max-width: toEm(1200)) {
+			flex-direction: column;
+		}
+	}
+
+	// .menu__item
+	&__item {
+		padding: 5px;
+
+		@media (max-width: toEm($mobileSmall)) {
+			padding: 0;
+		}
+	}
+
+	// .menu__link
+	&__link {
+		padding-inline: 10px;
+
+		@include adaptiveValue('padding-block', 10, 8);
+		@include adaptiveValue('font-size', 14, 12);
+
+		font-weight: 400;
+		line-height: 1.5714;
+		color: var(--primary, #231042);
+		border-radius: 30px;
+		transition:
+			color 0.3s ease 0s,
+			background-color 0.3s ease 0s;
+
+		&:first-child {
+			padding-inline-start: 10px;
+		}
+
+		&:last-child {
+			padding-inline-end: 10px;
+		}
+
+		&_active {
+			color: var(--background, #f1f0f5);
+			background-color: var(--primary, #231042);
+		}
+
+		@media (any-hover: hover), (pointer: fine) {
+			&:hover {
+				color: var(--background, #f1f0f5);
+				background-color: var(--primary, #231042);
+			}
+		}
+	}
+}
+
+// Burger Icon
+.icon-menu {
+	display: none;
+
+	@media (max-width: toEm(1200)) {
+		position: relative;
+		z-index: 5;
+		display: block;
+		width: toRem(30);
+		height: toRem(18);
+
+		@media (any-hover: none) {
+			cursor: default;
+		}
+
+		span,
+		&::before,
+		&::after {
+			content: '';
+			position: absolute;
+			right: 0;
+			width: 100%;
+			height: 2px;
+			background-color: var(--background, #f1f0f5);
+			transition: all 0.3s ease 0s;
+		}
+
+		&::before {
+			top: 0;
+		}
+
+		&::after {
+			bottom: 0;
+		}
+
+		span {
+			top: calc(50% - 1px);
+		}
+
+		[data-fls-menu-open] & {
+			span {
+				width: 0;
+			}
+
+			&::before,
+			&::after {
+			}
+
+			&::before {
+				top: calc(50% - 1px);
+				transform: rotate(-45deg);
+			}
+
+			&::after {
+				bottom: calc(50% - 1px);
+				transform: rotate(45deg);
+			}
+		}
+	}
+}

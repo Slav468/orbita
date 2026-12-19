@@ -1,0 +1,192 @@
+.entry {
+	flex: 1 1 auto;
+	display: flex;
+	background-color: #ffffff;
+
+	&__content {
+		display: grid;
+		grid-template-columns: minmax(500px, 30%) 1fr;
+		width: 100%;
+
+		@media (width <= toEm($tablet)) {
+			grid-column: 1 / -1;
+			grid-template-columns: 1fr;
+		}
+	}
+
+	&-aside {
+		display: flex;
+		flex-direction: column;
+
+		@include adaptiveValue('padding', 32, 16);
+		@include adaptiveValue('gap', 60, 42);
+
+		@media (width <= toEm($tablet)) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	&-control {
+		display: flex;
+		align-items: center;
+
+		&__link {
+			@include adaptiveValue('font-size', 14, 12);
+
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			font-weight: 400;
+			line-height: 1.5714;
+
+			html:not([data-fls-touch]) & {
+				@media (any-hover: hover), (pointer: fine) {
+					&:hover {
+						text-decoration: underline;
+						color: var(--primary, #231042);
+					}
+				}
+			}
+
+			& span {
+				display: inline-flex;
+				width: 20px;
+				height: 20px;
+
+				& svg {
+					width: 100%;
+					height: 100%;
+					rotate: 180deg;
+				}
+			}
+		}
+	}
+
+	&-body {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 30px;
+
+		&__head {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 20px;
+			width: 100%;
+		}
+
+		&__title {
+			@include adaptiveValue('font-size', 28, 16);
+
+			font-weight: 600;
+			line-height: 1.2857;
+			cursor: default;
+		}
+
+		&__link {
+			font-weight: 700;
+			color: var(--secondary, #6a00ff);
+		}
+
+		&__links {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+
+			& p + a {
+				font-weight: 700;
+				color: var(--secondary, #6a00ff);
+			}
+		}
+
+		&__link {
+			// @include adaptiveValue('font-size', 14, 12);
+
+			html:not([data-fls-touch]) & {
+				@media (any-hover: hover), (pointer: fine) {
+					&:hover {
+						text-decoration: underline;
+						color: var(--primary, #231042);
+					}
+				}
+			}
+		}
+
+		&__buttons {
+			display: flex;
+			flex-direction: column;
+			width: 100%;
+
+			@include adaptiveValue('gap', 20, 16);
+
+			& .button {
+				display: inline-flex;
+				justify-content: center;
+				align-items: center;
+				gap: 10px;
+				padding-block: 12px;
+				color: var(--primary, #231042);
+				background-color: #ffffff;
+				border: 1px solid var(--primary, #231042);
+
+				html:not([data-fls-touch]) & {
+					@media (any-hover: hover), (pointer: fine) {
+						&:hover {
+							color: #ffffff;
+							background-color: var(--primary, #231042);
+						}
+					}
+				}
+
+				& span {
+					line-height: 1;
+				}
+			}
+		}
+	}
+
+	&-form {
+		display: flex;
+		width: 100%;
+
+		@include adaptiveValue('margin-block-start', 30, 10);
+
+		& .form {
+			width: 100%;
+
+			& .checkbox {
+				&__text {
+					color: var(--primary, #231042);
+				}
+			}
+		}
+
+		&__divider {
+			@include adaptiveValue('font-size', 18, 16);
+
+			font-weight: 600;
+			line-height: 1.4444;
+		}
+	}
+
+	&-media {
+		grid-column: 2;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		background-color: var(--background, #f1f0f5);
+
+		&__content {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			aspect-ratio: 16 / 9;
+			padding: 20px;
+		}
+
+		@media (width <= toEm($tablet)) {
+			display: none;
+		}
+	}
+}

@@ -1,0 +1,39 @@
+<template src="@components/templates/main/main.html" locals='{
+		"title":"Главная",
+		"lang":"ru",
+		"preloader": {
+			"enable":"false",
+			"once":"false"
+		},
+		"keywords":"",
+		"description":""
+	}'>
+
+	<block name="header-decor">
+		<div class="decor-header">
+		</div>
+	</block>
+
+	<block name="header">
+		<include src="@components/layout/header/headerInner.html"
+			locals='{"active":"Home"}'></include>
+	</block>
+
+	<block name="main">
+		<include src="@components/pages/error/error.html" locals='{}'>
+		</include>
+	</block>
+
+	<block name="footer">
+		<include src="@components/layout/footer/footer.html" locals='{}'>
+		</include>
+	</block>
+
+	<block name="footer-decor">
+		<div class="decor-footer">
+		</div>
+	</block>
+	<block name="popup">
+		<include src="@components/layout/popup/popup.html"></include>
+	</block>
+</template>
